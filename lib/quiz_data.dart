@@ -1,0 +1,908 @@
+// quiz_data.dart
+
+class Question {
+  final String textID;
+  final String textEN;
+  final String? codeSnippet; // Opsional: Kotak Koding
+  final List<String> options;
+  final int answerIndex;
+
+  Question({
+    required this.textID,
+    required this.textEN,
+    this.codeSnippet,
+    required this.options,
+    required this.answerIndex,
+  });
+}
+
+class LessonData {
+  final String id;
+  final String titleID;
+  final String titleEN;
+  final String descriptionID;
+  final String descriptionEN;
+  final String icon;
+  final int colorHex;
+  final List<Question> questions;
+
+  LessonData({
+    required this.id,
+    required this.titleID,
+    required this.titleEN,
+    required this.descriptionID,
+    required this.descriptionEN,
+    required this.icon,
+    required this.colorHex,
+    required this.questions,
+  });
+}
+
+// --- DATA MASTER (FULL 4 UNIT) ---
+List<LessonData> rawLessonData = [
+  // ==============================================
+  // UNIT 1: HTML (Level 1)
+  // ==============================================
+  LessonData(
+    id: "html_1",
+    titleID: "HTML Dasar",
+    titleEN: "Basic HTML",
+    descriptionID: "Struktur Website",
+    descriptionEN: "Website Structure",
+    icon: "🌐",
+    colorHex: 0xFF58CC02, // Hijau
+    questions: [
+      Question(
+        textID: "Apa kepanjangan dari HTML?",
+        textEN: "What does HTML stand for?",
+        options: [
+          "HyperText Markup Language",
+          "Home Tool Markup Language",
+          "Hyperlink Text Mode",
+        ],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Tag manakah yang paling besar ukurannya?",
+        textEN: "Which tag is the largest heading?",
+        codeSnippet: "<h1> vs <h6>",
+        options: ["<h6>", "<h1>", "<head>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Tag untuk membuat paragraf adalah...",
+        textEN: "Tag used for paragraphs...",
+        options: ["<par>", "<text>", "<p>"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Tag untuk ganti baris (Enter):",
+        textEN: "Tag for line break:",
+        codeSnippet: "Baris 1 <___> Baris 2",
+        options: ["<br>", "<lb>", "<break>"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Dokumen HTML wajib diawali dengan...",
+        textEN: "HTML documents must start with...",
+        codeSnippet: "<!DOCTYPE html>",
+        options: ["Benar", "Salah"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Lengkapi kode untuk membuat Link:",
+        textEN: "Complete code for a Link:",
+        codeSnippet: "<a ___='google.com'>Klik Saya</a>",
+        options: ["src", "href", "link"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Atribut untuk file sumber gambar:",
+        textEN: "Attribute for image source file:",
+        codeSnippet: "<img ___='foto.jpg'>",
+        options: ["src", "href", "source"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Membuat teks menjadi TEBAL:",
+        textEN: "Make text BOLD:",
+        codeSnippet: "<___>Tebal</___>",
+        options: ["<i>", "<b>", "<bold>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Membuat teks menjadi MIRING:",
+        textEN: "Make text ITALIC:",
+        codeSnippet: "<___>Miring</___>",
+        options: ["<b>", "<em>", "<miring>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Membuat garis bawah pada teks:",
+        textEN: "Underline text:",
+        options: ["<u>", "<ul>", "<line>"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Membuat list dengan poin (Bullet):",
+        textEN: "Create a bulleted list:",
+        codeSnippet: "• Kopi\n• Teh",
+        options: ["<ol>", "<ul>", "<dl>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Membuat list dengan angka (1, 2, 3):",
+        textEN: "Create a numbered list:",
+        codeSnippet: "1. Juara Satu\n2. Juara Dua",
+        options: ["<ol>", "<ul>", "<list>"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Tag untuk setiap item dalam list:",
+        textEN: "Tag for each item in a list:",
+        codeSnippet: "<ul>\n  <___>Item 1</___>\n</ul>",
+        options: ["<li>", "<dt>", "<item>"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Membuat garis horizontal pemisah:",
+        textEN: "Create a horizontal rule:",
+        codeSnippet: "<___>",
+        options: ["<hr>", "<line>", "<br>"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Cara menulis komentar (tidak tampil di layar):",
+        textEN: "How to write a comment:",
+        codeSnippet: "___ Ini komentar ___",
+        options: ["", "// //", "/* */"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Tag pembungkus tabel:",
+        textEN: "Table wrapper tag:",
+        options: ["<tab>", "<table>", "<tb>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Membuat baris baru di tabel:",
+        textEN: "Create a new table row:",
+        options: ["<td>", "<tr>", "<th>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Membuat kolom isian teks:",
+        textEN: "Create a text input field:",
+        codeSnippet: "<input type='___'>",
+        options: ["text", "box", "write"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Input untuk memilih banyak opsi:",
+        textEN: "Input for multiple selections:",
+        codeSnippet: "[v] Hobi 1  [ ] Hobi 2",
+        options: ["radio", "checkbox", "select"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Input untuk memilih SATU opsi saja:",
+        textEN: "Input for single selection:",
+        codeSnippet: "(o) Pria  ( ) Wanita",
+        options: ["radio", "checkbox", "button"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Membuat tombol yang bisa diklik:",
+        textEN: "Create a clickable button:",
+        codeSnippet: "<___>Klik Saya</___>",
+        options: ["<btn>", "<button>", "<submit>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Teks alternatif jika gambar rusak:",
+        textEN: "Alternative text if image fails:",
+        codeSnippet: "<img src='x.jpg' ___='Deskripsi'>",
+        options: ["title", "alt", "desc"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Judul yang muncul di Tab Browser:",
+        textEN: "Title appearing on Browser Tab:",
+        options: ["<head>", "<meta>", "<title>"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Buka link di Tab Baru:",
+        textEN: "Open link in New Tab:",
+        codeSnippet: "<a target='___'>",
+        options: ["_new", "_blank", "_tab"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Tag untuk menulis CSS di HTML:",
+        textEN: "Tag to write CSS inside HTML:",
+        codeSnippet: "<___> body { color: red; } </___>",
+        options: ["<script>", "<style>", "<css>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Tag untuk menulis JavaScript:",
+        textEN: "Tag to write JavaScript:",
+        options: ["<script>", "<js>", "<code >"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Wadah elemen (Block level):",
+        textEN: "Element container (Block level):",
+        options: ["<span>", "<div>", "<section>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Wadah elemen (Inline level):",
+        textEN: "Element container (Inline level):",
+        options: ["<span>", "<div>", "<p>"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Teks bayangan di dalam input:",
+        textEN: "Ghost text inside input:",
+        codeSnippet: "<input ___='Masukkan Nama'>",
+        options: ["value", "placeholder", "text"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Karakter penutup tag HTML:",
+        textEN: "Character to close HTML tags:",
+        codeSnippet: "<p> ... <___p>",
+        options: ["\\", "/", "*"],
+        answerIndex: 1,
+      ),
+    ],
+  ),
+
+  // ==============================================
+  // UNIT 2: CSS (Level 2)
+  // ==============================================
+  LessonData(
+    id: "css_1",
+    titleID: "CSS Styling",
+    titleEN: "CSS Styling",
+    descriptionID: "Mempercantik Tampilan",
+    descriptionEN: "Beautify UI",
+    icon: "🎨",
+    colorHex: 0xFF1CB0F6, // Biru Muda
+    questions: [
+      Question(
+        textID: "Apa kepanjangan dari CSS?",
+        textEN: "What does CSS stand for?",
+        options: [
+          "Computer Style Sheets",
+          "Cascading Style Sheets",
+          "Creative Style System",
+        ],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Mana sintaks CSS yang benar?",
+        textEN: "Which CSS syntax is correct?",
+        codeSnippet: "body { color: black; }",
+        options: ["Benar", "Salah"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Selector untuk ID menggunakan karakter...",
+        textEN: "ID selector uses which character?",
+        codeSnippet: "___header { color: red; }",
+        options: [".", "#", "@"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Selector untuk CLASS menggunakan karakter...",
+        textEN: "Class selector uses which character?",
+        codeSnippet: "___btn { color: blue; }",
+        options: [".", "#", "*"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Mengubah warna latar belakang:",
+        textEN: "Change background color:",
+        codeSnippet: "body { ___: yellow; }",
+        options: ["color", "bg-color", "background-color"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Mengubah warna teks:",
+        textEN: "Change text color:",
+        codeSnippet: "h1 { ___: red; }",
+        options: ["text-color", "font-color", "color"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Mengatur ukuran huruf:",
+        textEN: "Set font size:",
+        codeSnippet: "p { ___: 16px; }",
+        options: ["font-size", "text-size", "size"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Jarak LUAR elemen:",
+        textEN: "Space OUTSIDE element:",
+        codeSnippet: "div { ___: 20px; }",
+        options: ["padding", "margin", "spacing"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Jarak DALAM elemen (isi ke border):",
+        textEN: "Space INSIDE element:",
+        codeSnippet: "div { ___: 20px; }",
+        options: ["padding", "margin", "border"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Membuat garis tepi:",
+        textEN: "Create a border:",
+        codeSnippet: "border: 1px ___ black;",
+        options: ["solid", "hard", "line"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Membuat teks rata tengah:",
+        textEN: "Center align text:",
+        codeSnippet: "text-align: ___;",
+        options: ["middle", "center", "justify"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Menghilangkan garis bawah link:",
+        textEN: "Remove link underline:",
+        codeSnippet: "a { text-decoration: ___; }",
+        options: ["none", "no-line", "empty"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Membuat teks tebal lewat CSS:",
+        textEN: "Make text bold in CSS:",
+        codeSnippet: "font-weight: ___;",
+        options: ["bold", "thick", "heavy"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Cara membuat komentar di CSS:",
+        textEN: "How to comment in CSS:",
+        codeSnippet: "___ Ini Komentar ___",
+        options: ["// //", "/* */", ""],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Cara menghubungkan file CSS eksternal:",
+        textEN: "Linking external CSS:",
+        codeSnippet: "<link rel='stylesheet' href='___'>",
+        options: ["style.css", "style.js", "style.html"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Selector untuk memilih SEMUA elemen:",
+        textEN: "Selector for ALL elements:",
+        codeSnippet: "___ { margin: 0; }",
+        options: [".", "#", "*"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Style saat mouse di atas elemen:",
+        textEN: "Style on mouse over:",
+        codeSnippet: "button:___ { color: blue; }",
+        options: ["hover", "click", "mouse"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Elemen memanjang penuh (ganti baris):",
+        textEN: "Full width element (new line):",
+        codeSnippet: "display: ___;",
+        options: ["inline", "block", "flex"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Elemen sejajar ke samping:",
+        textEN: "Elements sit side-by-side:",
+        codeSnippet: "display: ___;",
+        options: ["block", "inline", "box"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Mengaktifkan Flexbox Layout:",
+        textEN: "Activate Flexbox Layout:",
+        codeSnippet: "display: ___;",
+        options: ["flex", "grid", "box"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Flexbox: Rata tengah Horizontal (Kiri-Kanan):",
+        textEN: "Flexbox: Center Horizontally:",
+        codeSnippet: "justify-content: ___;",
+        options: ["center", "middle", "align"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Flexbox: Rata tengah Vertikal (Atas-Bawah):",
+        textEN: "Flexbox: Center Vertically:",
+        codeSnippet: "align-items: ___;",
+        options: ["center", "middle", "justify"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Membuat Flexbox tersusun ke bawah (Kolom):",
+        textEN: "Stack Flexbox vertically:",
+        codeSnippet: "flex-direction: ___;",
+        options: ["row", "column", "down"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Lebar elemen memenuhi layar:",
+        textEN: "Full screen width:",
+        codeSnippet: "width: ___;",
+        options: ["100%", "100px", "100vw"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Posisi elemen bebas (mengambang):",
+        textEN: "Free floating element:",
+        codeSnippet: "position: ___;",
+        options: ["static", "absolute", "relative"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Mengatur tumpukan elemen (Layer):",
+        textEN: "Control element stacking order:",
+        codeSnippet: "___: 99;",
+        options: ["layer", "z-index", "stack"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Membuat elemen transparan (50%):",
+        textEN: "Make element transparent:",
+        codeSnippet: "opacity: ___;",
+        options: ["0.5", "50", "half"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Membuat sudut kotak jadi tumpul/bulat:",
+        textEN: "Round corners:",
+        codeSnippet: "border-radius: ___;",
+        options: ["10px", "circle", "round"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Memaksa rule CSS agar prioritas utama:",
+        textEN: "Force CSS rule priority:",
+        codeSnippet: "color: red !___;",
+        options: ["important", "priority", "force"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "CSS untuk tampilan Responsif (HP):",
+        textEN: "CSS for Responsive (Mobile):",
+        codeSnippet: "@___ only screen and (max-width: 600px)",
+        options: ["media", "screen", "mobile"],
+        answerIndex: 0,
+      ),
+    ],
+  ),
+
+  // ==============================================
+  // UNIT 3: JAVASCRIPT (Level 3)
+  // ==============================================
+  LessonData(
+    id: "js_1",
+    titleID: "Logika JS",
+    titleEN: "JS Logic",
+    descriptionID: "Otak Website",
+    descriptionEN: "Website Brain",
+    icon: "⚡",
+    colorHex: 0xFFFFC800, // Kuning JS
+    questions: [
+      Question(
+        textID: "Menampilkan pesan di Console:",
+        textEN: "Print message to Console:",
+        codeSnippet: "console.___('Halo');",
+        options: ["log", "print", "write"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Menampilkan Pop-up peringatan:",
+        textEN: "Show warning popup:",
+        codeSnippet: "___('Peringatan!');",
+        options: ["popup", "alert", "msg"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Variabel yang nilainya BISA diubah:",
+        textEN: "Variable that CAN be changed:",
+        codeSnippet: "___ nama = 'Budi';",
+        options: ["const", "let", "fixed"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Variabel yang nilainya TETAP (Konstan):",
+        textEN: "Variable that CANNOT be changed:",
+        codeSnippet: "___ PI = 3.14;",
+        options: ["var", "let", "const"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Tipe data untuk teks:",
+        textEN: "Data type for text:",
+        codeSnippet: "let nama = 'Dev';",
+        options: ["Number", "String", "Boolean"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Tipe data untuk angka:",
+        textEN: "Data type for numbers:",
+        codeSnippet: "let umur = 20;",
+        options: ["String", "Integer", "Number"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Tipe data Benar/Salah:",
+        textEN: "True/False data type:",
+        codeSnippet: "let isLapar = true;",
+        options: ["String", "Boolean", "Binary"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Operator untuk perkalian:",
+        textEN: "Operator for multiplication:",
+        codeSnippet: "5 ___ 5 = 25",
+        options: ["x", "*", "%"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Operator Modulus (Sisa Bagi):",
+        textEN: "Modulus Operator (Remainder):",
+        codeSnippet: "10 ___ 3 = 1",
+        options: ["/", "%", "#"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Cek apakah nilai SAMA:",
+        textEN: "Check if values are EQUAL:",
+        codeSnippet: "if (a ___ b)",
+        options: ["=", "==", "==="],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Cek apakah nilai TIDAK SAMA:",
+        textEN: "Check if values are NOT EQUAL:",
+        codeSnippet: "if (a ___ b)",
+        options: ["!==", "<>", "><"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Logika DAN (Keduanya harus benar):",
+        textEN: "Logic AND (Both must be true):",
+        codeSnippet: "if (lapar ___ punyaUang)",
+        options: ["&&", "||", "&"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Logika ATAU (Salah satu benar):",
+        textEN: "Logic OR (One must be true):",
+        codeSnippet: "if (kaya ___ ganteng)",
+        options: ["&&", "||", "or"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Kondisi 'Jika Tidak':",
+        textEN: "Condition 'Otherwise':",
+        codeSnippet: "if (x > 5) { ... } ___ { ... }",
+        options: ["then", "else", "stop"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Index pertama dalam Array dimulai dari:",
+        textEN: "First index in Array starts at:",
+        codeSnippet: "let arr = ['A', 'B']; // A is at?",
+        options: ["0", "1", "-1"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Menghitung jumlah item di Array:",
+        textEN: "Count items in Array:",
+        codeSnippet: "arr.___;",
+        options: ["count", "size", "length"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Kata kunci membuat fungsi:",
+        textEN: "Keyword to create function:",
+        codeSnippet: "___ sapa() { ... }",
+        options: ["func", "def", "function"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Penulisan fungsi modern (Arrow):",
+        textEN: "Modern function syntax (Arrow):",
+        codeSnippet: "const sapa = () ___ { ... }",
+        options: ["->", "=>", ":>"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Looping dengan jumlah pasti:",
+        textEN: "Loop with fixed count:",
+        codeSnippet: "___ (let i=0; i<5; i++)",
+        options: ["while", "for", "loop"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Menggabungkan dua text:",
+        textEN: "Join two strings:",
+        codeSnippet: "'Halo ' ___ 'Dunia'",
+        options: ["&", "+", "."],
+        answerIndex: 1,
+      ),
+      // --- PERBAIKAN DI SINI: Pake Backslash sebelum $ ---
+      Question(
+        textID: "Memasukkan variabel ke string (Backtick):",
+        textEN: "Insert variable to string (Backtick):",
+        codeSnippet: "`Halo \${nama}`",
+        options: ["{nama}", "\${nama}", "\$nama"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Mengambil elemen HTML berdasarkan ID:",
+        textEN: "Get HTML element by ID:",
+        codeSnippet: "document.getElementById('___')",
+        options: ["#header", "header", ".header"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Selector modern (mirip CSS):",
+        textEN: "Modern selector (CSS style):",
+        codeSnippet: "document.querySelector('___')",
+        options: ["#header", "header", "@header"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Mendeteksi Klik user:",
+        textEN: "Detect user Click:",
+        codeSnippet: "btn.addEventListener('___', ...)",
+        options: ["tap", "click", "press"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Mengubah teks dalam elemen:",
+        textEN: "Change text inside element:",
+        codeSnippet: "el.innerText = 'Baru';",
+        options: ["Benar", "Salah"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Struktur data Key-Value:",
+        textEN: "Key-Value data structure:",
+        codeSnippet: "const user = { nama: 'Dev' };",
+        options: ["Array", "Object", "Function"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Mengakses data dalam Object:",
+        textEN: "Access data in Object:",
+        codeSnippet: "user___nama",
+        options: ["-", ".", ":"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Tipe data 'Kosong' (Sengaja):",
+        textEN: "Data type 'Empty' (Intentional):",
+        options: ["undefined", "null", "NaN"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Variabel belum diisi nilai:",
+        textEN: "Variable not assigned yet:",
+        options: ["null", "empty", "undefined"],
+        answerIndex: 2,
+      ),
+      Question(
+        textID: "Format pertukaran data web:",
+        textEN: "Web data exchange format:",
+        options: ["XML", "JSON", "HTML"],
+        answerIndex: 1,
+      ),
+    ],
+  ),
+
+  // ==============================================
+  // UNIT 4: CAREER & ADVICE (Level 4)
+  // ==============================================
+  LessonData(
+    id: "career_1",
+    titleID: "Karir Web Dev",
+    titleEN: "Web Dev Career",
+    descriptionID: "Tips & Roadmap",
+    descriptionEN: "Advice & Path",
+    icon: "🚀",
+    colorHex: 0xFFFF4B4B, // Merah
+    questions: [
+      Question(
+        textID: "Tools wajib untuk simpan versi kode:",
+        textEN: "Must-have tool for version control:",
+        options: ["Git", "Zip", "Drive"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Tempat upload portofolio koding:",
+        textEN: "Place to upload coding portfolio:",
+        options: ["Instagram", "GitHub", "TikTok"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Bagian web yang dilihat user:",
+        textEN: "Part of web user sees:",
+        options: ["Backend", "Frontend", "Database"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Bagian server dan database:",
+        textEN: "Server and database part:",
+        options: ["Frontend", "Backend", "UI/UX"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Bisa Frontend DAN Backend:",
+        textEN: "Can do both Frontend AND Backend:",
+        options: ["Fullstack", "Superstack", "Megastack"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Contoh Framework CSS Populer:",
+        textEN: "Popular CSS Framework example:",
+        options: ["React", "Tailwind", "Laravel"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Contoh Library JS Populer:",
+        textEN: "Popular JS Library example:",
+        options: ["React", "Bootstrap", "Django"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Kegiatan mencari & memperbaiki error:",
+        textEN: "Finding & fixing errors:",
+        options: ["Hacking", "Debugging", "Deploying"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Situs tanya jawab error programmer:",
+        textEN: "Q&A site for programmer errors:",
+        options: ["Facebook", "Stack Overflow", "LinkedIn"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Web yang bagus di HP & Laptop:",
+        textEN: "Web looks good on Mobile & PC:",
+        options: ["Responsive", "Static", "Fixed"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Jembatan data antar aplikasi:",
+        textEN: "Data bridge between apps:",
+        options: ["UI", "API", "GUI"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Proses meng-online-kan website:",
+        textEN: "Process of putting website online:",
+        options: ["Development", "Deployment", "Design"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Alamat website (contoh: google.com):",
+        textEN: "Website address (e.g. google.com):",
+        options: ["Hosting", "Domain", "Server"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Tempat menyimpan file website online:",
+        textEN: "Place to store online website files:",
+        options: ["Hosting", "Domain", "Browser"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Syarat utama melamar kerja programmer:",
+        textEN: "Main requirement for dev jobs:",
+        options: ["Ijazah SD", "Portofolio Project", "Followers IG"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Skill komunikasi & kerjasama tim:",
+        textEN: "Communication & teamwork skill:",
+        options: ["Hard Skill", "Soft Skill", "No Skill"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Skill paling penting saat error:",
+        textEN: "Most important skill when error occurs:",
+        options: ["Nangis", "Googling", "Tidur"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Tampilan antarmuka website:",
+        textEN: "Website interface visuals:",
+        options: ["UX", "UI", "API"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Pengalaman & kenyamanan pengguna:",
+        textEN: "User experience & comfort:",
+        options: ["UX", "UI", "DB"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Menulis kode yang rapi & mudah dibaca:",
+        textEN: "Writing neat & readable code:",
+        options: ["Clean Code", "Spaghetti Code", "Secret Code"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Produk versi awal yang layak rilis:",
+        textEN: "Minimum Viable Product:",
+        options: ["MVP", "VIP", "RIP"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Kerja bebas proyek tanpa terikat kantor:",
+        textEN: "Working freely per project:",
+        options: ["Fulltime", "Freelance", "Intern"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Bekerja dari rumah / mana saja:",
+        textEN: "Working from home / anywhere:",
+        options: ["Remote", "On-site", "Offline"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Sosmed untuk profil profesional:",
+        textEN: "Social media for professional profile:",
+        options: ["Tinder", "LinkedIn", "Discord"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Bahasa utama dokumentasi koding:",
+        textEN: "Main language for coding docs:",
+        options: ["Indonesia", "Inggris", "Jawa"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Kunci sukses belajar coding:",
+        textEN: "Key to coding success:",
+        options: ["Cerdas", "Konsisten", "Kaya"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Bolehkah copy-paste kode dari internet?",
+        textEN: "Is copying code allowed?",
+        options: ["Haram", "Boleh asal paham", "Dilarang Polisi"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Apa yang harus dilakukan saat error?",
+        textEN: "What to do when error?",
+        options: ["Baca Pesan Error", "Hapus Laptop", "Marah"],
+        answerIndex: 0,
+      ),
+      Question(
+        textID: "Terjebak nonton tutorial tanpa praktek:",
+        textEN: "Stuck watching tutorial without practice:",
+        options: ["Tutorial Heaven", "Tutorial Hell", "Tutorial Pro"],
+        answerIndex: 1,
+      ),
+      Question(
+        textID: "Langkah selanjutnya setelah ini?",
+        textEN: "Next step after this?",
+        options: ["Berhenti", "Bikin Project Asli", "Lupa Semuanya"],
+        answerIndex: 1,
+      ),
+    ],
+  ),
+];

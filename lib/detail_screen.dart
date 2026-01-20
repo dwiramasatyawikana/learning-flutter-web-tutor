@@ -1,141 +1,406 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'quiz_data.dart';
+import 'lesson_model.dart';
 
-// --- PENTING: Class Lesson kita taruh disini biar bisa dibaca home.dart ---
-class Lesson {
-  final String id;
-  final String title;
-  final String description;
-  final String icon;
-  final Color color;
-  final String content;
-
-  Lesson({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.icon,
-    required this.color,
-    required this.content,
-  });
-}
-
-class DetailScreen extends StatelessWidget {
+class QuizScreen extends StatefulWidget {
   final Lesson lesson;
+  final bool isIndonesian;
+  final Function(int) onLifeChanged;
+  final VoidCallback onComplete;
+  final int currentLives;
 
-  const DetailScreen({super.key, required this.lesson});
+  const QuizScreen({
+    super.key,
+    required this.lesson,
+    required this.isIndonesian,
+    required this.onLifeChanged,
+    required this.onComplete,
+    required this.currentLives,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white, // Kertas putih bersih
-      // --- APP BAR CLEAN ---
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          lesson.title,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF1E293B),
-            fontSize: 18,
-          ),
-        ),
-        leading: Container(
-          margin: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.grey[100],
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: IconButton(
-            icon: const Icon(
-              Icons.arrow_back_ios_new,
-              color: Colors.black87,
-              size: 18,
-            ),
-            onPressed: () => Navigator.pop(context),
-          ),
-        ),
-      ),
+  State<QuizScreen> createState() => _QuizScreenState();
+}
 
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            // --- BANNER IKON BESAR ---
-            Container(
-              margin: const EdgeInsets.all(24),
-              width: double.infinity,
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: lesson.color.withOpacity(
-                  0.15,
-                ), // Warna pastel sesuai ikon
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: Column(
+class _QuizScreenState extends State<QuizScreen> {
+  int currentQuestionIndex = 0;
+  int? selectedAnswerIndex;
+  bool isChecked = false;
+  bool isCorrect = false;
+  int localLives = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    localLives = widget.currentLives;
+  }
+
+  void selectAnswer(int index) {
+    if (isChecked) return;
+    setState(() {
+      selectedAnswerIndex = index;
+    });
+  }
+
+  void validateAnswer() {
+    if (selectedAnswerIndex == null) return;
+    setState(() {
+      isChecked = true;
+      isCorrect =
+          selectedAnswerIndex ==
+          widget.lesson.questions[currentQuestionIndex].answerIndex;
+      if (!isCorrect) {
+        localLives--;
+        widget.onLifeChanged(-1);
+      }
+    });
+
+    showModalBottomSheet(
+      context: context,
+      isDismissible: false,
+      enableDrag: false,
+      backgroundColor: isCorrect
+          ? const Color(0xFFd7ffb8)
+          : const Color(0xFFffdfe0),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return Container(
+          padding: const EdgeInsets.all(24),
+          height: 200,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Text(lesson.icon, style: const TextStyle(fontSize: 60)),
-                  const SizedBox(height: 16),
+                  Icon(
+                    isCorrect ? Icons.check_circle : Icons.cancel,
+                    color: isCorrect
+                        ? const Color(0xFF58CC02)
+                        : const Color(0xFFFF4B4B),
+                    size: 40,
+                  ),
+                  const SizedBox(width: 12),
                   Text(
-                    lesson.description,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey[700],
-                      height: 1.5,
+                    isCorrect ? "Kerja Bagus!" : "Kurang Tepat",
+                    style: GoogleFonts.nunito(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w900,
+                      color: isCorrect
+                          ? const Color(0xFF58cc02)
+                          : const Color(0xFFea2b2b),
                     ),
                   ),
                 ],
               ),
-            ),
-
-            // --- ISI MATERI (MARKDOWN) ---
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: MarkdownBody(
-                data: lesson.content,
-                styleSheet: MarkdownStyleSheet(
-                  // Judul Besar (H1)
-                  h1: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: Color(0xFF1E293B),
-                    height: 1.5,
-                  ),
-                  // Sub-judul (H2)
-                  h2: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF334155),
-                    height: 2.0,
-                  ),
-                  // Paragraf biasa
-                  p: const TextStyle(
-                    fontSize: 16,
-                    height: 1.7,
-                    color: Color(0xFF475569),
-                  ),
-
-                  // Style untuk codingan inline (satu kata)
-                  code: TextStyle(
-                    backgroundColor: Colors.grey[200],
-                    color: Colors.indigo[700],
-                    fontFamily: 'monospace',
-                  ),
-
-                  // Style untuk blok codingan (kotak besar) - VERSI AMAN TANPA ERROR
-                  codeblockDecoration: BoxDecoration(
-                    color: const Color(
-                      0xFF1E293B,
-                    ), // Background Gelap ala VS Code
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  codeblockPadding: const EdgeInsets.all(20),
+              const SizedBox(height: 10),
+              Text(
+                isCorrect
+                    ? "Lanjut ke soal berikutnya!"
+                    : "Jawaban: ${widget.lesson.questions[currentQuestionIndex].options[widget.lesson.questions[currentQuestionIndex].answerIndex]}",
+                style: GoogleFonts.nunito(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
+              const Spacer(),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: isCorrect
+                        ? const Color(0xFF58CC02)
+                        : const Color(0xFFFF4B4B),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context);
+                    nextQuestion();
+                  },
+                  child: Text(
+                    "LANJUT",
+                    style: GoogleFonts.nunito(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void nextQuestion() {
+    if (localLives <= 0) {
+      _showGameOverDialog();
+      return;
+    }
+    if (currentQuestionIndex < widget.lesson.questions.length - 1) {
+      setState(() {
+        currentQuestionIndex++;
+        isChecked = false;
+        selectedAnswerIndex = null;
+        isCorrect = false;
+      });
+    } else {
+      widget.onLifeChanged(10);
+      widget.onComplete();
+      _showSuccessDialog();
+    }
+  }
+
+  void _showGameOverDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Text("Game Over"),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.pop(context);
+            },
+            child: const Text("OK"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showSuccessDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Text("Unit Selesai!"),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.pop(context);
+            },
+            child: const Text("MANTAP"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final question = widget.lesson.questions[currentQuestionIndex];
+    final questionText = widget.isIndonesian
+        ? question.textID
+        : question.textEN;
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.close_rounded, color: Colors.grey),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: LinearProgressIndicator(
+            value: (currentQuestionIndex + 1) / widget.lesson.questions.length,
+            color: widget.lesson.color,
+            backgroundColor: Colors.grey.shade200,
+            minHeight: 12,
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 20),
+            child: Row(
+              children: [
+                const Icon(Icons.favorite_rounded, color: Colors.red),
+                const SizedBox(width: 6),
+                Text(
+                  "$localLives",
+                  style: GoogleFonts.nunito(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.red,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 50), // Jarak aman di bawah
+          ),
+        ],
+        backgroundColor: Colors.white,
+        elevation: 0,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 10),
+            Text(
+              "Pertanyaan ${currentQuestionIndex + 1} dari ${widget.lesson.questions.length}",
+              style: GoogleFonts.nunito(
+                color: Colors.grey,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            // JUDUL SOAL
+            Text(
+              questionText,
+              style: GoogleFonts.nunito(
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+                color: const Color(0xFF4B4B4B),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // KOTAK KODING (Hanya muncul jika ada codeSnippet)
+            if (question.codeSnippet != null)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                margin: const EdgeInsets.only(bottom: 20),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF282C34), // Dark Mode Editor
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.grey.shade800),
+                ),
+                child: Text(
+                  question.codeSnippet!,
+                  style: GoogleFonts.sourceCodePro(
+                    color: const Color(0xFFABB2BF),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+
+            // LIST OPSI JAWABAN
+            Expanded(
+              child: ListView.separated(
+                itemCount: question.options.length,
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 16),
+                itemBuilder: (context, index) {
+                  Color borderColor = Colors.grey.shade200;
+                  Color bgColor = Colors.white;
+                  Color textColor = const Color(0xFF4B4B4B);
+
+                  if (selectedAnswerIndex == index) {
+                    borderColor = const Color(0xFF84D8FF);
+                    bgColor = const Color(0xFFDDF4FF);
+                    textColor = const Color(0xFF1CB0F6);
+                  }
+                  if (isChecked) {
+                    if (index == question.answerIndex) {
+                      borderColor = const Color(0xFF58CC02);
+                      bgColor = const Color(0xFFD7FFB8);
+                      textColor = const Color(0xFF58CC02);
+                    } else if (index == selectedAnswerIndex &&
+                        index != question.answerIndex) {
+                      borderColor = const Color(0xFFFF4B4B);
+                      bgColor = const Color(0xFFFFDFE0);
+                      textColor = const Color(0xFFFF4B4B);
+                    }
+                  }
+
+                  return GestureDetector(
+                    onTap: () => selectAnswer(index),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: bgColor,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: borderColor, width: 2),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.shade300,
+                            offset: const Offset(0, 4),
+                            blurRadius: 0,
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.grey.shade300),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              String.fromCharCode(65 + index),
+                              style: GoogleFonts.nunito(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Text(
+                              question.options[index],
+                              style: question.options[index].startsWith("<")
+                                  ? GoogleFonts.sourceCodePro(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color: textColor,
+                                    )
+                                  : GoogleFonts.nunito(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                      color: textColor,
+                                    ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            if (!isChecked)
+              SizedBox(
+                width: double.infinity,
+                height: 56,
+                child: ElevatedButton(
+                  onPressed: selectedAnswerIndex != null
+                      ? validateAnswer
+                      : null,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: widget.lesson.color,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    disabledBackgroundColor: Colors.grey.shade300,
+                  ),
+                  child: Text(
+                    "PERIKSA",
+                    style: GoogleFonts.nunito(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
